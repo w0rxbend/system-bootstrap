@@ -1,0 +1,5 @@
+# CachyOS post-install guide: FUSE 2 for AppImages, AppArmor with the
+# apparmor.d profiles (cachyos repo only), and global-menu support.
+fuse2
+apparmor apparmor.d
+appmenu-gtk-module libdbusmenu-glib

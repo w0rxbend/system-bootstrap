@@ -94,6 +94,8 @@ exec_always "systemctl --user cat skbd.service >/dev/null 2>&1 && systemctl --us
 exec_always "$scripts/sunset.sh"
 exec_always "pkill -x wpaperd || true; exec wpaperd -d"
 exec_always "$scripts/wob.sh"
+# Sway starts no polkit agent. Shelly's GUI refuses privileged actions without one.
+exec_always "pidof -q polkit-gnome-authentication-agent-1 || exec /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
 exec wl-paste --type text --watch cliphist store
 exec wl-paste --type image --watch cliphist store
 
