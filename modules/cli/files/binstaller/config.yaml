@@ -36,7 +36,7 @@ spec:
     # renovate: datasource=github-releases depName=worxbend/airgradient-cli
     airgradient-cli: v0.6.0
     # renovate: datasource=github-releases depName=kubernetes/kubernetes
-    kubectl: v1.37.2
+    kubectl: v1.37.3
     # renovate: datasource=github-releases depName=kubernetes/minikube
     minikube: v1.39.0
     # renovate: datasource=github-releases depName=sayanarijit/xplr
