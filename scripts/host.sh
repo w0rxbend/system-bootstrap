@@ -63,6 +63,14 @@ set +a
 [ -n "${MODULES:-}" ] || die "${HOST_DIR}/host.env does not set MODULES"
 export HOST="${host}" REPO_ROOT
 
+# Installers put tools in ~/.local/bin, and the dotenvx installer stops when that
+# directory is not on PATH. The linked zshrc adds it only for a new zsh, so a
+# first `just host` from another shell does not have it yet.
+case ":${PATH}:" in
+    *":${HOME}/.local/bin:"*) ;;
+    *) export PATH="${PATH}:${HOME}/.local/bin" ;;
+esac
+
 read -r -a modules <<<"${MODULES}"
 if [ -n "${only}" ]; then
     [[ " ${modules[*]} " == *" ${only} "* ]] || die "module '${only}' is not in MODULES of ${host}: ${MODULES}"

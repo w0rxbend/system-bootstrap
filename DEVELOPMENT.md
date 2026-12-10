@@ -55,6 +55,8 @@ order, and then for `hosts/<host>/` as a last unit, it runs three steps:
 | 3    | run `setup.sh` with `HOST DISTRO REPO_ROOT` | `bash -n` only; `setup.sh` never runs |
 
 - A missing file skips its step.
+- Every step runs with `~/.local/bin` on `PATH`. The runner adds it when the calling shell does not have it: a link to
+  the zshrc changes no running shell, and the dotenvx installer stops when its target directory is not on `PATH`.
 - A real run refuses when `DISTRO` does not match this machine (`os_id`), and refuses to run as root.
 - A real run asks for sudo once and keeps the credentials alive until it exits.
 - A real run stops at the first failure and prints `just module <host> <module>` to resume.
