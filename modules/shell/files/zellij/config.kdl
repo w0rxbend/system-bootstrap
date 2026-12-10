@@ -306,7 +306,7 @@ load_plugins {
 }
 
 // Dux (Dank Material Shell) dark purple, Material 3. Same palette as
-// modules/sway/files/alacritty/wm.toml. DMS ships no Zellij matugen template.
+// modules/desktop/files/alacritty/theme.toml. DMS ships no Zellij matugen template.
 themes {
     dux {
         text_unselected {

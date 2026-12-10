@@ -1,5 +1,5 @@
 # Dux: the Material 3 dark-purple face DankMaterialShell uses. Same values as
-# modules/sway/files/alacritty/wm.toml. Background is the Dux surface,
+# modules/desktop/files/alacritty/theme.toml. Background is the Dux surface,
 # lavender (#d0bcff) is the primary.
 
 background = #141218

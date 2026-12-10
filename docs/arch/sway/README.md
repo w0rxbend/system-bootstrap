@@ -33,7 +33,7 @@ just module desktop-sway sway        # only this module: packages.arch, links, s
 
 Then log out of Sway and back in. Sway chooses `~/.config/sway/config` at startup. A reload of the current session keeps using `/etc/sway/config` if that is what it started with.
 
-The desktop module owns `~/.config/alacritty/alacritty.toml`, `base.toml` and `theme.toml`. This module adds `wm.toml` with the Dux colors and the RecMono font, which alacritty loads after the shared theme. The base module's `clean` step only removes dead links that point into this repo.
+The desktop module owns `~/.config/alacritty/alacritty.toml`, `base.toml` and `theme.toml`. The shared `theme.toml` holds the Dux colors for every host. This module adds `wm.toml` with the RecMono font, which alacritty loads after the shared theme. The base module's `clean` step only removes dead links that point into this repo.
 
 ## What gets linked
 
