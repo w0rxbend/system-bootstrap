@@ -57,9 +57,9 @@ The four Arch hosts take the modules they share from `hosts/arch-common.env`, th
 
 | Host           | Distro | Modules                                     |
 | -------------- | ------ | ------------------------------------------- |
-| `desktop-niri` | arch   | Arch common + gnome niri-dms                |
+| `desktop-niri` | arch   | Arch common + niri-dms                      |
 | `desktop-sway` | arch   | Arch common + sway                          |
-| `laptop-niri`  | arch   | Arch common + laptop gnome niri-dms         |
+| `laptop-niri`  | arch   | Arch common + laptop niri-dms               |
 | `laptop-sway`  | arch   | Arch common + laptop sway                   |
 | `ubuntu-vm`    | ubuntu | base shell dev cli containers desktop gnome |
 

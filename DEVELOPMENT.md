@@ -92,7 +92,8 @@ order, and then for `hosts/<host>/` as a last unit, it runs three steps:
 2. Order `MODULES` by dependency. Keep this order:
    - `base` first. It enables system services and sets git and the clock.
    - `dev` before `cli`. `dev` installs cargo-binstall; `cli` uses it.
-   - `desktop` before `cachyos` and `gnome`. `desktop` adds the flathub remote; both install from it.
+   - `desktop` before `cachyos` and `gnome`. `desktop` adds the flathub remote; both install from it. Only `ubuntu-vm`
+     lists `gnome`; the Arch hosts run Niri or Sway without GNOME.
    - `laptop` on laptop hosts only. The `desktop` module is desktop apps for every host, not the desktop PC.
    - Window-manager modules (`gnome`, `sway`, `niri-dms`) last.
 3. Add machine-only links, if any: put the sources in `hosts/<host>/files/` and link them from
