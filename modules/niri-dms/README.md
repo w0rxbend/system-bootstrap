@@ -12,9 +12,9 @@ It skips when `dms` and `niri` are already installed.
 GNOME pieces without GNOME: `packages.arch` adds gnome-keyring and seahorse, the
 GNOME portal niri needs for screen sharing, and Nautilus, Loupe and Calculator.
 `setup.sh` enables `gcr-ssh-agent.socket`, and `files/environment.d/90-dms.conf`
-points `SSH_AUTH_SOCK` at it, so ssh and git keep unlocked keys. When
-`/etc/pam.d/greetd` exists (the DMS greeter), `setup.sh` appends the two
-`pam_gnome_keyring` lines, so the keyring unlocks with the login password.
+points `SSH_AUTH_SOCK` at it, so ssh and git keep unlocked keys. The DMS greeter
+adds the keyring unlock to `/etc/pam.d/greetd` when you choose it in the DMS
+installer, so the repo does not edit PAM.
 
 DMS plugins are not linked: DMS replaces `plugins.lock.json` during updates. Run
 these by hand from the repo root.

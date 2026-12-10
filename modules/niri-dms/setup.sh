@@ -2,7 +2,8 @@
 set -euo pipefail
 
 # Niri + DankMaterialShell: install both with the official DMS installer, then
-# turn on gnome-keyring: its SSH agent, and its unlock at the greetd login.
+# turn on gnome-keyring's SSH agent. The DMS greeter sets up the keyring
+# unlock at login itself, so this script leaves /etc/pam.d alone.
 # The installer resolves the latest duxinstall release, checks its SHA-256,
 # and installs niri, DMS and their dependencies for this distro.
 # No --replace-configs: it deploys no configs, so the dotbot links stay.
@@ -14,8 +15,6 @@ set -euo pipefail
 . "${REPO_ROOT}/scripts/lib/common.sh"
 
 DMS_INSTALL_URL="https://install.duxlabs.dev"
-
-PAM_GREETD=/etc/pam.d/greetd
 
 if have dms && have niri; then
     skip "dms and niri already installed; update them with dms or the package manager"
@@ -35,18 +34,4 @@ if systemctl --user show-environment >/dev/null 2>&1; then
     systemctl --user enable --now gcr-ssh-agent.socket
 else
     skip "no systemd user session; run: systemctl --user enable --now gcr-ssh-agent.socket"
-fi
-
-# The DMS greeter logs in through greetd. These lines unlock the login keyring
-# with the login password. "-" and optional: a missing module never blocks a login.
-if [ ! -f "${PAM_GREETD}" ]; then
-    skip "${PAM_GREETD} not found; the keyring will ask for its password once per login"
-elif grep -q pam_gnome_keyring "${PAM_GREETD}"; then
-    skip "${PAM_GREETD} already unlocks the keyring"
-else
-    info "Unlocking the keyring at login in ${PAM_GREETD}"
-    printf '%s\n' \
-        '-auth       optional     pam_gnome_keyring.so' \
-        '-session    optional     pam_gnome_keyring.so auto_start' \
-        | sudo tee -a "${PAM_GREETD}" >/dev/null
 fi
