@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # Containers: on Arch, start Docker and add the user to the docker group.
-# Fedora uses rootless podman and needs no service. Run by scripts/host.sh.
+# Run by scripts/host.sh.
 # The group change applies after the next login.
 
 : "${REPO_ROOT:?run through scripts/host.sh}"

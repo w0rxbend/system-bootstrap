@@ -353,7 +353,7 @@ for host_env in hosts/*/host.env; do
     host_distro="${host_vars%%$'\n'*}"
     read -r -a host_modules <<<"${host_vars#*$'\n'}"
     case "${host_distro}" in
-        arch | fedora | ubuntu) ;;
+        arch | ubuntu) ;;
         *) fail "${host_env}: unsupported DISTRO '${host_distro}'" ;;
     esac
     set_members=()

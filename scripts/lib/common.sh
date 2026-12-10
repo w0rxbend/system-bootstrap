@@ -19,7 +19,7 @@ die() {
     exit 1
 }
 
-# Print the supported distro family of this machine (arch, fedora or ubuntu),
+# Print the supported distro family of this machine (arch or ubuntu),
 # or nothing when /etc/os-release names none of them.
 os_id() {
     local id id_like candidate
@@ -35,7 +35,7 @@ os_id() {
     # shellcheck disable=SC2086
     for candidate in ${id} ${id_like}; do
         case "${candidate}" in
-            arch | fedora | ubuntu)
+            arch | ubuntu)
                 printf '%s\n' "${candidate}"
                 return 0
                 ;;
@@ -76,7 +76,6 @@ pkg_install_names() {
         # -Syu, not -S: a stale sync database 404s on new packages, and a
         # bare -Sy would be a partial upgrade.
         arch) sudo pacman -Syu --needed --noconfirm "$@" ;;
-        fedora) sudo dnf -y install "$@" ;;
         ubuntu)
             sudo apt-get update
             sudo DEBIAN_FRONTEND=noninteractive apt-get install -y "$@"
@@ -88,7 +87,7 @@ pkg_install_names() {
 # Check, read-only and without sudo, that every package in a list resolves in
 # the configured repos. Skips with a message when the distro's tool is absent.
 pkg_check() {
-    local list="$1" distro="${1##*.}" name missing=0
+    local list="$1" distro="${1##*.}"
     local -a names
 
     [ -r "${list}" ] || die "package list not readable: ${list}"
@@ -102,19 +101,6 @@ pkg_check() {
                 return 0
             fi
             pacman -Sp "${names[@]}" >/dev/null
-            ;;
-        fedora)
-            if ! have dnf; then
-                skip "dnf not found; cannot check ${list}"
-                return 0
-            fi
-            for name in "${names[@]}"; do
-                if [ -z "$(dnf -q repoquery --whatprovides "${name}" 2>/dev/null)" ]; then
-                    printf 'not found: %s (%s)\n' "${name}" "${list}" >&2
-                    missing=1
-                fi
-            done
-            return "${missing}"
             ;;
         ubuntu)
             if ! have apt-get; then

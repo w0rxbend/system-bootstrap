@@ -29,7 +29,7 @@ hosts/<host>/
   host.env               DISTRO and MODULES (required)
   dotbot.yaml, files/    links for this machine only (optional)
 modules/<module>/        every file optional
-  packages.<distro>      arch | fedora | ubuntu
+  packages.<distro>      arch | ubuntu
   dotbot.yaml            links; sources are relative to the repo root
   setup.sh               everything that is not a package or a link
   files/                 config sources owned by the module
@@ -83,7 +83,7 @@ order, and then for `hosts/<host>/` as a last unit, it runs three steps:
    ```
 
 2. Order `MODULES` by dependency. Keep this order:
-   - `base` first. It adds the Fedora repos (RPM Fusion, VS Code) that later modules need.
+   - `base` first. It enables system services and sets git and the clock.
    - `dev` before `cli`. `dev` installs cargo-binstall; `cli` uses it.
    - `desktop` before `gnome`. `desktop` adds the flathub remote; `gnome` installs from it.
    - Window-manager modules (`gnome`, `sway`, `niri-dms`) last.
@@ -202,11 +202,10 @@ Split a file when two modules need to change it, so each part has one owner. Ala
 1. Add the name to `modules/<module>/packages.<distro>`.
 2. Resolve every new name before you commit:
 
-   | Distro | Check                                 |
-   | ------ | ------------------------------------- |
-   | arch   | `pacman -Si <name>`                   |
-   | fedora | `dnf repoquery --whatprovides <name>` |
-   | ubuntu | `apt-cache policy <name>`             |
+   | Distro | Check                     |
+   | ------ | ------------------------- |
+   | arch   | `pacman -Si <name>`       |
+   | ubuntu | `apt-cache policy <name>` |
 
 3. A name you cannot resolve on that distro goes on a commented `# unverified:` line, not an active line.
 4. Run `just dry <host>`. Step 1 resolves every list read-only.
@@ -268,7 +267,7 @@ cargo-binstall, and `~/system-update.sh` updates it.
 
 ## Add a distro
 
-The supported distros are `arch`, `fedora` and `ubuntu`. A new one needs every item below:
+The supported distros are `arch` and `ubuntu`. A new one needs every item below:
 
 1. `scripts/lib/common.sh`: `os_id`, `pkg_install_names` and `pkg_check`.
 2. `bootstrap.sh`: the DISTRO case that installs git, curl, zsh and just.

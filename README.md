@@ -11,20 +11,15 @@
       src="https://github.com/w0rxbend/system-bootstrap/actions/workflows/format-and-lint.yml/badge.svg"
     >
   </a>
-  <img alt="Fedora" src="https://img.shields.io/badge/Fedora-ready-51A2DA?logo=fedora&logoColor=white">
   <img alt="Arch Linux" src="https://img.shields.io/badge/Arch-ready-1793D1?logo=archlinux&logoColor=white">
   <img alt="Ubuntu" src="https://img.shields.io/badge/Ubuntu-24.04-E95420?logo=ubuntu&logoColor=white">
   <img alt="License" src="https://img.shields.io/badge/license-GPL--3.0-blue">
 </p>
 
-<p align="center">
-  <img src="assets/fedora-black-4k.png" width="49%" alt="Fedora desktop wallpaper">
-</p>
-
 ## ✨ What This Is
 
 `system-bootstrap` is a personal workstation automation repo for setting up a polished development environment across
-Arch Linux, Fedora and Ubuntu.
+Arch Linux and Ubuntu.
 
 It brings together package installation, binary tool installs, Dotbot-managed dotfiles, Nerd Fonts, terminal/editor
 configuration, desktop environments, wallpapers, and maintenance workflows.
@@ -33,7 +28,7 @@ configuration, desktop environments, wallpapers, and maintenance workflows.
 
 | Area         | What You Get                                                        |
 | ------------ | ------------------------------------------------------------------- |
-| 🐧 Distros   | Arch Linux, Fedora and Ubuntu, per-host module lists                |
+| 🐧 Distros   | Arch Linux and Ubuntu, per-host module lists                        |
 | 🧰 Dev tools | Zsh, tmux, Neovim, Go, Rust, Java, Node, Python, Kubernetes tools   |
 | 💻 Desktop   | GNOME, Niri + DankMaterialShell, Sway, Waybar, Fuzzel               |
 | 🎨 Terminal  | Alacritty, Kitty, WezTerm, Ghostty, Starship, Zellij                |
@@ -59,12 +54,11 @@ just host arch-sway   # provision for real (asks for confirmation; `just --yes h
 
 A machine is a host under `hosts/`. Each `hosts/<host>/host.env` sets `DISTRO` and the ordered `MODULES` list:
 
-| Host           | Distro | Modules                                                   |
-| -------------- | ------ | --------------------------------------------------------- |
-| `arch-niri`    | arch   | base shell dev cli containers virt desktop gnome niri-dms |
-| `arch-sway`    | arch   | base shell dev cli containers virt desktop sway           |
-| `fedora-gnome` | fedora | base shell dev cli containers virt desktop gnome          |
-| `ubuntu-vm`    | ubuntu | base shell dev cli containers desktop gnome               |
+| Host        | Distro | Modules                                                   |
+| ----------- | ------ | --------------------------------------------------------- |
+| `arch-niri` | arch   | base shell dev cli containers virt desktop gnome niri-dms |
+| `arch-sway` | arch   | base shell dev cli containers virt desktop sway           |
+| `ubuntu-vm` | ubuntu | base shell dev cli containers desktop gnome               |
 
 `host.env` may also set `GIT_USER_NAME`, `GIT_USER_EMAIL` and `OBS=1`. A host dir may also hold a `dotbot.yaml` and
 `files/` for links that belong to that machine only, such as the `arch-sway` Kanshi monitor profile.
@@ -216,7 +210,6 @@ A second job runs `just dry ubuntu-vm` in an `ubuntu:24.04` container, so the Ub
 | Distro     | Package lists               | Notes                                               |
 | ---------- | --------------------------- | --------------------------------------------------- |
 | Arch Linux | `modules/*/packages.arch`   | Arch and CachyOS. `niri-dms` uses the DMS installer |
-| Fedora     | `modules/*/packages.fedora` | base adds RPM Fusion and the VS Code repo           |
 | Ubuntu     | `modules/*/packages.ubuntu` | 24.04 names; `# unverified:` lines need a check     |
 
 Module setup scripts install system packages, enable services, write system config, and use `sudo`.
@@ -243,11 +236,9 @@ Then re-run the host (`just host <h>`) or `~/system-update.sh`, and open a new s
 
 - [Development guide](DEVELOPMENT.md): add hosts, modules, dotfiles, packages and binaries
 - [Arch Sway host](docs/arch/sway/README.md)
-- [Fedora GNOME keyring notes](docs/fedora/gnome/ssh-keyring.md)
 
 Reference only, no host uses these setups:
 
-- [Fedora Sway keyring notes](docs/fedora/sway/ssh-keyring.md)
 - [Arch Hyprland keyring notes](docs/arch/hypr/ssh-keyring.md)
 
 ## 📄 License

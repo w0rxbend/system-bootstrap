@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Desktop apps: GPU tools, Fedora ffmpeg, Flathub remote, flatpaks, Nerd
-# Fonts, and OBS when OBS=1.
+# Desktop apps: GPU tools, Flathub remote, flatpaks, Nerd Fonts, and OBS
+# when OBS=1.
 # Run by scripts/host.sh; OBS comes from hosts/<host>/host.env.
 
 : "${REPO_ROOT:?run through scripts/host.sh}"
@@ -11,7 +11,7 @@ set -euo pipefail
 # shellcheck source=scripts/lib/common.sh
 . "${REPO_ROOT}/scripts/lib/common.sh"
 
-# radeontop for AMD and intel-media-driver for Intel; same names on Arch and Fedora.
+# radeontop for AMD and intel-media-driver for Intel (Arch package names).
 install_gpu_tools() {
     local vga
     local -a tools=()
@@ -35,22 +35,9 @@ install_gpu_tools() {
     pkg_install_names "${DISTRO}" "${tools[@]}"
 }
 
-# Replace Fedora's ffmpeg-free with the RPM Fusion build (base adds RPM Fusion).
-install_fedora_ffmpeg() {
-    info "Installing ffmpeg from RPM Fusion"
-    if rpm -q ffmpeg-free >/dev/null 2>&1; then
-        sudo dnf -y swap ffmpeg-free ffmpeg --allowerasing
-    fi
-    sudo dnf -y install ffmpeg ffmpeg-devel --allowerasing
-}
-
 case "${DISTRO}" in
     arch)
         install_gpu_tools
-        ;;
-    fedora)
-        install_gpu_tools
-        install_fedora_ffmpeg
         ;;
     *)
         skip "no GPU tool names for ${DISTRO}; GPU tools not installed"

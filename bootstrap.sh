@@ -39,9 +39,6 @@ case "${DISTRO}" in
     arch)
         sudo pacman -Syu --needed --noconfirm git curl zsh just
         ;;
-    fedora)
-        sudo dnf -y install git curl zsh just
-        ;;
     ubuntu)
         sudo apt-get update
         sudo DEBIAN_FRONTEND=noninteractive apt-get install -y git curl zsh

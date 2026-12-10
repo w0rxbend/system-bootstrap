@@ -5,7 +5,7 @@ Guidance for working in this repository.
 ## What this is
 
 `system-bootstrap` is a personal, multi-distro Linux workstation automation repo — **not an
-application**. It provisions a dev machine from scratch across **Arch, Fedora and Ubuntu** from
+application**. It provisions a dev machine from scratch across **Arch and Ubuntu** from
 per-host module lists (`hosts/`, `modules/`) run by a `Justfile`, plus Dotbot-managed dotfiles. There is no build, test
 suite, or runtime; "correctness" means the scripts run cleanly and pass the format/lint gate.
 
@@ -15,7 +15,7 @@ suite, or runtime; "correctness" means the scripts run cleanly and pass the form
   `format`/`lint`/`check`. `host` and `module` are `[confirm]` recipes; `just --yes` skips the prompt.
 - `bootstrap.sh` — POSIX first-run entry: checks the host's `DISTRO`, installs git, curl, zsh and
   just, then `just --yes host <h>`.
-- `hosts/<host>/host.env` — one machine: `DISTRO` (`arch|fedora|ubuntu`) and the ordered `MODULES`
+- `hosts/<host>/host.env` — one machine: `DISTRO` (`arch|ubuntu`) and the ordered `MODULES`
   list; optional `GIT_USER_NAME`, `GIT_USER_EMAIL`, `OBS=1`. Optional `hosts/<host>/dotbot.yaml` +
   `files/` hold links for that machine only (e.g. the arch-sway Kanshi profile).
 - `modules/<module>/` — every file optional: `packages.<distro>` (names, `#` comments),

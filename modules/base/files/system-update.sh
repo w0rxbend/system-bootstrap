@@ -3,7 +3,7 @@ set -euo pipefail
 
 # User-facing updater for every host, linked to ~/system-update.sh by the
 # base module. System packages: Shelly on CachyOS (repos, AUR, Flatpak,
-# AppImage), else pacman, dnf or apt, then Flatpak.
+# AppImage), else pacman or apt, then Flatpak.
 # User toolchains match scripts/cli-tools.sh, cargo-packages.sh, binary-dist.sh,
 # sdkman-packages.sh, oh-my-zsh-plugins.sh, and oh-tmux-plugin-manager.sh.
 
@@ -64,10 +64,6 @@ update_system_packages() {
                 return
             fi
             sudo pacman -Syu --noconfirm || return
-            ;;
-        fedora)
-            sudo dnf upgrade -y || return
-            sudo dnf distro-sync -y || return
             ;;
         ubuntu)
             sudo apt-get update || return
