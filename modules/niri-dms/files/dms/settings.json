@@ -171,6 +171,10 @@
           "showIdleInhibitorIcon": true,
           "showDoNotDisturbIcon": true,
           "showMicPercent": true
+        },
+        {
+          "id": "battery",
+          "enabled": true
         }
       ],
       "spacing": 4,
