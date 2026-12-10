@@ -1,0 +1,8 @@
+# GNOME pieces that work without GNOME, for niri and DankMaterialShell.
+# Secret store and SSH agent (gcr-ssh-agent); setup.sh enables the agent and
+# unlocks the keyring at login. seahorse manages the keyring.
+gnome-keyring seahorse
+# niri's screencast portal: screen sharing in browsers, OBS and calls.
+xdg-desktop-portal-gnome
+# Apps that mimeapps.list and the niri window rules already name.
+nautilus loupe gnome-calculator
