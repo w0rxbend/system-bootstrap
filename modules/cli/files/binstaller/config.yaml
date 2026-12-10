@@ -44,7 +44,7 @@ spec:
     # renovate: datasource=github-releases depName=neovim/neovim
     neovim: v0.12.6
     # renovate: datasource=github-releases depName=neovide/neovide
-    neovide: "0.17.4"
+    neovide: "0.17.7"
     # renovate: datasource=github-releases depName=helm/helm
     helm: v4.3.2
     # renovate: datasource=github-releases depName=kubernetes-sigs/kustomize extractVersion=^kustomize/v(?<version>.+)$
@@ -228,7 +228,7 @@ spec:
           filename: neovide
           checksum:
             algorithm: sha256
-            value: 99f9b9ffd74d4d20bbb86ea1aaaf46eb2b6617a7193a0f719f046568034d9772
+            value: a880059e974c0d87c43efb50ef250f9b51d6802067d3a614ad29af89370a7b07
         executables:
           - path: neovide
             mode: "0755"
