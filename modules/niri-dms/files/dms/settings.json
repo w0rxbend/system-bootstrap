@@ -105,6 +105,7 @@
         }
       ],
       "centerWidgets": [
+        "music",
         {
           "id": "notificationButton",
           "enabled": true
@@ -125,23 +126,12 @@
           "id": "idleInhibitor",
           "enabled": true
         },
-        "music",
         "weather",
-        {
-          "id": "spacer",
-          "enabled": true,
-          "size": 5
-        },
         {
           "id": "keyboard_layout_name",
           "enabled": true,
           "keyboardLayoutNameShowIcon": true,
           "keyboardLayoutNameCompactMode": true
-        },
-        {
-          "id": "spacer",
-          "enabled": true,
-          "size": 5
         },
         {
           "id": "systemTray",
@@ -158,20 +148,16 @@
           "enabled": true
         },
         {
-          "id": "amdGpuMonitor",
-          "enabled": true
+          "id": "cpuUsage",
+          "enabled": true,
+          "minimumWidth": false
         },
-        "cpuUsage",
         {
           "id": "memUsage",
           "enabled": true,
           "showSwap": true,
-          "showInGb": true
-        },
-        {
-          "id": "spacer",
-          "enabled": true,
-          "size": 20
+          "showInGb": true,
+          "minimumWidth": false
         },
         {
           "id": "powerMenuButton",
