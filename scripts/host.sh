@@ -52,7 +52,9 @@ done
 HOST_DIR="${REPO_ROOT}/hosts/${host}"
 [ -f "${HOST_DIR}/host.env" ] || die "unknown host '${host}': ${HOST_DIR}/host.env not found"
 
-# host.env is repo content: plain VAR=value lines. Export them for setup.sh.
+# host.env is repo content: VAR=value lines, and it may source a shared list
+# (hosts/arch-common.env) by a path relative to the repo root. Export them for setup.sh.
+cd "${REPO_ROOT}"
 set -a
 # shellcheck source=/dev/null
 . "${HOST_DIR}/host.env"

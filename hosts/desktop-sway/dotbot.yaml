@@ -7,4 +7,4 @@
       force: true
 
 - link:
-    ~/.config/kanshi/config: hosts/arch-sway/files/kanshi/config
+    ~/.config/kanshi/config: hosts/desktop-sway/files/kanshi/config

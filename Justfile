@@ -19,9 +19,9 @@ check: lint
 
 # --- Hosts (hosts/<h>/host.env lists the modules) ---
 
-# List hosts and their modules
+# List hosts with their distro and modules (shared lists expanded)
 hosts:
-    @grep -H '^MODULES=' hosts/*/host.env
+    @for f in hosts/*/host.env; do (. "./$f" && printf '%-14s %-7s %s\n' "$(basename "$(dirname "$f")")" "$DISTRO" "$MODULES"); done
 
 # Provision a host for real: packages, dotfiles and setup of each module
 [confirm]

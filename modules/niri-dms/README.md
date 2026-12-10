@@ -19,7 +19,7 @@ dms plugins lock --output "$PWD/modules/niri-dms/files/dms/plugins.lock.json"
 dms plugins restore "$PWD/modules/niri-dms/files/dms/plugins.lock.json"
 ```
 
-`modules/niri-dms/files/dms/monitors.json` is an unlinked snapshot of the arch-niri
+`modules/niri-dms/files/dms/monitors.json` is an unlinked snapshot of the desktop-niri
 monitor layout. It holds that machine's monitor ids, so nothing links it.
 
 `~/.config/mimeapps.list` is linked, but GLib and GNOME save it by replacing the

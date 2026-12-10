@@ -1,0 +1,10 @@
+# Laptop-only packages. Desktop hosts do not list this module.
+# Battery status and power-draw tuning
+acpi powertop
+# Bluetooth; setup.sh enables bluetooth.service
+bluez bluez-utils blueman
+# Ambient-light and rotation sensors, laptop sound-card firmware
+iio-sensor-proxy sof-firmware
+# Fingerprint reader; enroll a finger by hand with fprintd-enroll
+fprintd
+# thermald is Intel-only: setup.sh installs it when the CPU is Intel.

@@ -25,6 +25,7 @@ This guide covers how the repo provisions a machine and how to change it. Read i
 ```text
 Justfile                 entry point: host, dry, module, hosts, format, lint
 bootstrap.sh             first run on a fresh machine (POSIX sh)
+hosts/arch-common.env    DISTRO and the modules every Arch host shares
 hosts/<host>/
   host.env               DISTRO and MODULES (required)
   dotbot.yaml, files/    links for this machine only (optional)
@@ -73,23 +74,28 @@ order, and then for `hosts/<host>/` as a last unit, it runs three steps:
 
 ## Add a host
 
-1. Create `hosts/<host>/host.env`. It is sourced by bash: plain `VAR=value` lines only.
+1. Create `hosts/<host>/host.env`. It is sourced by sh and bash from the repo root: plain `VAR=value` lines, plus
+   one `.` line on an Arch host. An Arch host takes `DISTRO` and the shared modules from `hosts/arch-common.env`:
 
    ```sh
-   # Arch/CachyOS with Sway.
+   # Laptop, Arch/CachyOS with Sway.
    # Optional: GIT_USER_NAME, GIT_USER_EMAIL, OBS=1
-   DISTRO=arch
-   MODULES="base shell dev cli containers virt desktop sway"
+   . ./hosts/arch-common.env
+   MODULES="${ARCH_MODULES} laptop sway"
    ```
+
+   A module every Arch machine needs goes in `ARCH_MODULES`, not in each host. A host on another distro sets `DISTRO`
+   and the full `MODULES` list itself, as `hosts/ubuntu-vm/host.env` does.
 
 2. Order `MODULES` by dependency. Keep this order:
    - `base` first. It enables system services and sets git and the clock.
    - `dev` before `cli`. `dev` installs cargo-binstall; `cli` uses it.
-   - `desktop` before `gnome`. `desktop` adds the flathub remote; `gnome` installs from it.
+   - `desktop` before `cachyos` and `gnome`. `desktop` adds the flathub remote; both install from it.
+   - `laptop` on laptop hosts only. The `desktop` module is desktop apps for every host, not the desktop PC.
    - Window-manager modules (`gnome`, `sway`, `niri-dms`) last.
 3. Add machine-only links, if any: put the sources in `hosts/<host>/files/` and link them from
    `hosts/<host>/dotbot.yaml`. Use it for monitor layouts and other per-machine values. Example:
-   `hosts/arch-sway/` links the kanshi profile.
+   `hosts/desktop-sway/` links the kanshi profile.
 4. Run `just lint`. It fails when a module is missing, a module has no `packages.<DISTRO>`, or two manifests in the
    set link the same target.
 5. Run `just dry <host>` on the target machine, then `just host <host>`.

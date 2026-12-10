@@ -1,6 +1,6 @@
 # Arch + Sway
 
-The `sway` module (`modules/sway/`) for the `arch-sway` host. Only hosts that list `sway` in `MODULES` get it; it does not change GNOME, Niri, or DankMaterialShell.
+The `sway` module (`modules/sway/`) for the `desktop-sway` and `laptop-sway` hosts. Only hosts that list `sway` in `MODULES` get it; it does not change GNOME, Niri, or DankMaterialShell.
 
 The look follows the Dux dark purple theme: square corners, no blur. Window borders are 1 pixel and hide when a workspace has a single window. The focused frame stays lavender. Only the edge where the next window opens is marked, in deep purple, whether that window opens beside this one or below it. Urgent windows, a wrong password, and errors use the Dux urgent pink.
 
@@ -21,15 +21,15 @@ Waybar is a flat full-width strip, the same shape as stock swaybar, in the Dux p
 
 ## Apply
 
-From `~/.system-bootstrap`. On a fresh machine, `./bootstrap.sh arch-sway` installs `just` and runs `just host arch-sway`.
+From `~/.system-bootstrap`. On a fresh machine, `./bootstrap.sh desktop-sway` installs `just` and runs `just host desktop-sway`.
 
 ```bash
-just dry arch-sway                # preview: package check, dotbot -n, no changes
-just host arch-sway               # every module of the host
-just module arch-sway sway        # only this module: packages.arch, links, setup.sh
+just dry desktop-sway                # preview: package check, dotbot -n, no changes
+just host desktop-sway               # every module of the host
+just module desktop-sway sway        # only this module: packages.arch, links, setup.sh
 ```
 
-`just host` and `just module` ask for confirmation first; `just --yes host arch-sway` skips the prompt.
+`just host` and `just module` ask for confirmation first; `just --yes host desktop-sway` skips the prompt.
 
 Then log out of Sway and back in. Sway chooses `~/.config/sway/config` at startup. A reload of the current session keeps using `/etc/sway/config` if that is what it started with.
 
@@ -55,7 +55,7 @@ The desktop module owns `~/.config/alacritty/alacritty.toml`, `base.toml` and `t
 | `modules/sway/files/systemd/skbd.service`  | `~/.config/systemd/user/skbd.service` |
 | `modules/sway/files/swaylingo/config.toml` | `~/.config/swaylingo/config.toml`     |
 
-The host adds one link of its own. `hosts/arch-sway/dotbot.yaml` links `hosts/arch-sway/files/kanshi/config` to `~/.config/kanshi/config`, because the monitor profile belongs to this machine, not to the module.
+The `desktop-sway` host adds one link of its own. `hosts/desktop-sway/dotbot.yaml` links `hosts/desktop-sway/files/kanshi/config` to `~/.config/kanshi/config`, because the monitor profile belongs to this machine, not to the module. `laptop-sway` has no Kanshi profile yet; add one the same way.
 
 Links are forced. A real file already at one of those paths is replaced by the symlink.
 
@@ -100,7 +100,7 @@ cliphist stores text and image copies. Super+Shift+V pastes an older entry back 
 
 ## Monitor
 
-The Kanshi profile `dell-p3223qe` in `hosts/arch-sway/files/kanshi/config` matches the connected panel:
+The Kanshi profile `dell-p3223qe` in `hosts/desktop-sway/files/kanshi/config` matches the connected panel:
 
 - Output description: `Dell Inc. DELL P3223QE 6BVG3P3`
 - Mode: `3840x2160@59.997Hz`

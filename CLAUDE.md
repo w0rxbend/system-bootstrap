@@ -17,7 +17,10 @@ suite, or runtime; "correctness" means the scripts run cleanly and pass the form
   just, then `just --yes host <h>`.
 - `hosts/<host>/host.env` — one machine: `DISTRO` (`arch|ubuntu`) and the ordered `MODULES`
   list; optional `GIT_USER_NAME`, `GIT_USER_EMAIL`, `OBS=1`. Optional `hosts/<host>/dotbot.yaml` +
-  `files/` hold links for that machine only (e.g. the arch-sway Kanshi profile).
+  `files/` hold links for that machine only (e.g. the desktop-sway Kanshi profile).
+- `hosts/arch-common.env` — `DISTRO=arch` and `ARCH_MODULES`, the modules every Arch host shares. The
+  Arch hosts (`desktop-sway`, `desktop-niri`, `laptop-sway`, `laptop-niri`) source it by a path relative
+  to the repo root and append their own modules; laptop hosts add `laptop`.
 - `modules/<module>/` — every file optional: `packages.<distro>` (names, `#` comments),
   `dotbot.yaml` (links only: `defaults|link|create|clean`, sources relative to the repo root),
   `setup.sh` (bash, idempotent, non-interactive; gets `HOST DISTRO REPO_ROOT`), `files/` (sources

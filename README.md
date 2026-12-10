@@ -41,27 +41,34 @@ configuration, desktop environments, wallpapers, and maintenance workflows.
 ```bash
 git clone --filter=blob:none https://github.com/w0rxbend/system-bootstrap.git ~/.system-bootstrap
 cd ~/.system-bootstrap
-./bootstrap.sh arch-sway   # fresh machine: installs git, curl, zsh and just, then runs `just --yes host arch-sway`
+./bootstrap.sh desktop-sway   # fresh machine: installs git, curl, zsh and just, then runs `just --yes host desktop-sway`
 ```
 
 With `just` installed:
 
 ```bash
 just hosts            # list hosts and their modules
-just dry arch-sway    # preview: read-only package check, dotbot -n, setup.sh syntax only
-just host arch-sway   # provision for real (asks for confirmation; `just --yes host ...` skips it)
+just dry desktop-sway    # preview: read-only package check, dotbot -n, setup.sh syntax only
+just host desktop-sway   # provision for real (asks for confirmation; `just --yes host ...` skips it)
 ```
 
-A machine is a host under `hosts/`. Each `hosts/<host>/host.env` sets `DISTRO` and the ordered `MODULES` list:
+A machine is a host under `hosts/`. Each `hosts/<host>/host.env` sets `DISTRO` and the ordered `MODULES` list.
+The four Arch hosts take the modules they share from `hosts/arch-common.env`, then add their own:
 
-| Host        | Distro | Modules                                                   |
-| ----------- | ------ | --------------------------------------------------------- |
-| `arch-niri` | arch   | base shell dev cli containers virt desktop gnome niri-dms |
-| `arch-sway` | arch   | base shell dev cli containers virt desktop sway           |
-| `ubuntu-vm` | ubuntu | base shell dev cli containers desktop gnome               |
+| Host           | Distro | Modules                                     |
+| -------------- | ------ | ------------------------------------------- |
+| `desktop-niri` | arch   | Arch common + gnome niri-dms                |
+| `desktop-sway` | arch   | Arch common + sway                          |
+| `laptop-niri`  | arch   | Arch common + laptop gnome niri-dms         |
+| `laptop-sway`  | arch   | Arch common + laptop sway                   |
+| `ubuntu-vm`    | ubuntu | base shell dev cli containers desktop gnome |
+
+Arch common is `base shell dev cli containers virt desktop cachyos`. The `laptop` module holds what only a laptop
+needs: battery tools, Bluetooth, sensors, the fingerprint reader, and thermald on Intel CPUs. The `desktop` module is
+desktop apps for every host, not the desktop PC. `just hosts` prints every list in full.
 
 `host.env` may also set `GIT_USER_NAME`, `GIT_USER_EMAIL` and `OBS=1`. A host dir may also hold a `dotbot.yaml` and
-`files/` for links that belong to that machine only, such as the `arch-sway` Kanshi monitor profile.
+`files/` for links that belong to that machine only, such as the `desktop-sway` Kanshi monitor profile.
 
 ## 🕹 Commands
 
@@ -87,6 +94,7 @@ toolchains on every distro. The base module links it.
 ```text
 .system-bootstrap/
 ├── bootstrap.sh               # First run: installs just, then `just host <host>`
+├── hosts/arch-common.env      # DISTRO and the modules every Arch host shares
 ├── hosts/<host>/host.env      # DISTRO and MODULES of one machine
 ├── hosts/<host>/dotbot.yaml   # optional host-only links (sources in hosts/<host>/files/)
 ├── modules/<module>/          # every file optional:
@@ -119,8 +127,8 @@ CLIs).
 
 ```bash
 # Use a specific dotbot binary, or pass extra flags to it
-DOTBOT=~/.apps/dotbot/bin/dotbot just host arch-sway
-DOTBOT_ARGS=-v just module arch-sway sway
+DOTBOT=~/.apps/dotbot/bin/dotbot just host desktop-sway
+DOTBOT_ARGS=-v just module desktop-sway sway
 ```
 
 Managed highlights:

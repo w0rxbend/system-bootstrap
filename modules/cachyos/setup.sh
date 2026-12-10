@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# arch-sway (CachyOS): AppArmor and Gear Lever, per the CachyOS post-install
-# guide. Runs after every module, so the flathub remote already exists.
+# CachyOS: AppArmor and Gear Lever, per the CachyOS post-install guide.
+# Listed after the desktop module, which adds the flathub remote.
 # Run by scripts/host.sh with HOST, DISTRO and REPO_ROOT.
 
 : "${REPO_ROOT:?run through scripts/host.sh}"
