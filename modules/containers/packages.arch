@@ -1,1 +1,3 @@
 docker docker-compose docker-buildx
+# Multi-arch image builds: static QEMU user emulators and the binfmt rules that register them
+qemu-user-static qemu-user-static-binfmt
