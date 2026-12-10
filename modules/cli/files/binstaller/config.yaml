@@ -190,7 +190,7 @@ spec:
           # Static: upstream's .sha256sum hashes the extracted binary, not the tarball.
           checksum:
             algorithm: sha256
-            value: 40bcc2e03f5d5ae8e054e39f676081fe12ab70871506996ba595834c3718eefc
+            value: 1633211357c236053b51d1ae6415c23f7ff71aaae8e087315e499ceca1b17fa4
           archive:
             type: tar.gz
             extract:
