@@ -9,6 +9,11 @@ set -euo pipefail
 # path. Plugins are installed non-interactively via TPM's own `bin/install_plugins`
 # instead of the in-tmux `prefix + I` binding.
 
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+
+# shellcheck source=scripts/lib/common.sh
+. "${REPO_ROOT}/scripts/lib/common.sh"
+
 TPM_REPO="https://github.com/tmux-plugins/tpm"
 TPM_DIR="${HOME}/.tmux/plugins/tpm"
 
@@ -18,22 +23,7 @@ TMUX_CONFS=(
     "${XDG_CONFIG_HOME:-${HOME}/.config}/tmux/tmux.conf"
 )
 
-info() {
-    printf '\n==> %s\n' "$*"
-}
-
-skip() {
-    printf 'skip: %s\n' "$*"
-}
-
-have() {
-    command -v "$1" >/dev/null 2>&1
-}
-
-if ! have git; then
-    echo "git is required to install TPM" >&2
-    exit 1
-fi
+have git || die "git is required to install TPM"
 
 if [ -d "${TPM_DIR}/.git" ]; then
     info "Updating TPM in ${TPM_DIR}"
