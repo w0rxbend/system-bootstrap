@@ -208,12 +208,23 @@ update_tmux_plugins() {
     fi
 }
 
+# Download a sh installer in full, then run it with the given args:
+# a dropped connection must not run half a script.
+run_installer() {
+    local url="$1" script rc=0
+    shift
+    script="$(mktemp)"
+    curl --proto '=https' --tlsv1.2 -fsSL -o "${script}" "${url}" && sh "${script}" "$@" || rc=$?
+    rm -f -- "${script}"
+    return "${rc}"
+}
+
 update_starship() {
-    curl -sS https://starship.rs/install.sh | sh -s -- -y
+    run_installer https://starship.rs/install.sh -y
 }
 
 update_dotenvx() {
-    curl -sfS "https://dotenvx.sh?directory=${HOME}/.local/bin" | sh
+    run_installer "https://dotenvx.sh?directory=${HOME}/.local/bin"
 }
 
 run_step "System packages" update_system_packages

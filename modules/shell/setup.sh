@@ -44,7 +44,7 @@ else
     info "Installing Oh My Zsh"
     omz_tmp="$(mktemp -d)"
     trap 'rm -rf -- "${omz_tmp}"' EXIT
-    curl -fsSL -o "${omz_tmp}/install.sh" https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh
+    curl --proto '=https' --tlsv1.2 -fsSL -o "${omz_tmp}/install.sh" https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh
     RUNZSH=no CHSH=no KEEP_ZSHRC=yes sh "${omz_tmp}/install.sh" --unattended
 fi
 
