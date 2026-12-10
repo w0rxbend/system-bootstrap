@@ -25,7 +25,7 @@ spec:
     # renovate: datasource=github-releases depName=zellij-org/zellij
     zellij: v0.46.1
     # renovate: datasource=github-releases depName=jj-vcs/jj
-    jujutsu: v0.47.1
+    jujutsu: v0.48.0
     # No renovate comment: scripts/lib/dotbot.sh pins the same release with its
     # SHA-256. Bump both by hand.
     dotbot: v0.4.2
@@ -308,7 +308,7 @@ spec:
           filename: jj.tar.gz
           checksum:
             algorithm: sha256
-            value: 5c8979f46873e052f59bdd9535636dca6e6f9f70571b73f6d63c3b92acfaa037
+            value: 8b9f6a597d9c06a6e12cc4462438ce0b19c8bf493344423f8d66a099601ffd2e
           archive:
             type: tar.gz
             extract:
