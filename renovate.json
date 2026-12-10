@@ -14,13 +14,14 @@
     {
       "customType": "regex",
       "description": [
-        "Pinned binstaller tools: a `# renovate: datasource=... depName=... [extractVersion=...]` comment sits above each version line.",
+        "Pinned binstaller tools: a `# renovate: datasource=... depName=... [extractVersion=...] [registryUrl=...]` comment sits above each version line.",
+        "registryUrl points a tool at another forge: zig moved to Codeberg, so it uses forgejo-tags with registryUrl=https://codeberg.org.",
         "Tools with a static checksum.value in config.yaml need that sha256 refreshed in the same PR; binstaller apply fails on a stale value.",
         "dotbot has no comment on purpose: scripts/lib/dotbot.sh pins the same release with its SHA-256, so bump both by hand."
       ],
       "managerFilePatterns": ["/modules/cli/files/binstaller/config\\.yaml/", "/scripts/binary-dist\\.sh/"],
       "matchStrings": [
-        "#\\s*renovate:\\s*datasource=(?<datasource>\\S+)\\s+depName=(?<depName>\\S+)(?:\\s+extractVersion=(?<extractVersion>\\S+))?\\n\\s*[\\w-]+[:=]\\s*\"?(?<currentValue>[^\"\\s]+)\"?"
+        "#\\s*renovate:\\s*datasource=(?<datasource>\\S+)\\s+depName=(?<depName>\\S+)(?:\\s+extractVersion=(?<extractVersion>\\S+))?(?:\\s+registryUrl=(?<registryUrl>\\S+))?\\n\\s*[\\w-]+[:=]\\s*\"?(?<currentValue>[^\"\\s]+)\"?"
       ]
     }
   ],

@@ -18,7 +18,7 @@ spec:
   versions:
     # renovate: datasource=github-releases depName=sxyazi/yazi
     yazi: v26.9.1
-    # renovate: datasource=github-tags depName=ziglang/zig
+    # renovate: datasource=forgejo-tags depName=ziglang/zig registryUrl=https://codeberg.org
     zig: "0.17.1"
     # renovate: datasource=github-releases depName=kubernetes-sigs/kind
     kind: v0.33.0
