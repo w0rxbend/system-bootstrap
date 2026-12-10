@@ -11,11 +11,11 @@ WITH_TMUX = 'true'
 size = 14
 
 [font.bold]
-family = "Victor Mono Nerd Font"
-style  = "Regular"
+family = "RecMonoLinear Nerd Font Mono"
+style  = "Bold"
 
 [font.bold_italic]
-family = "Victor Mono Nerd Font"
+family = "RecMonoLinear Nerd Font Mono"
 style  = "Bold Italic"
 
 [font.glyph_offset]
@@ -23,11 +23,11 @@ x = 0
 y = 0
 
 [font.italic]
-family = "Victor Mono Nerd Font"
+family = "RecMonoLinear Nerd Font Mono"
 style  = "Italic"
 
 [font.normal]
-family = "Victor Mono Nerd Font"
+family = "RecMonoLinear Nerd Font Mono"
 style  = "Regular"
 
 [font.offset]
