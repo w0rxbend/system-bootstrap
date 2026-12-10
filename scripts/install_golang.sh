@@ -5,8 +5,8 @@ set -euo pipefail
 # modules/dev/setup.sh. Does nothing when ~/.go already has this version.
 # Bump GO_VERSION and GO_SHA256 together; the checksum is on https://go.dev/dl/.
 
-GO_VERSION=1.26.5
-GO_SHA256=5c2c3b16caefa1d968a94c1daca04a7ca301a496d9b086e17ad77bb81393f053
+GO_VERSION=1.27.5
+GO_SHA256=174b28eaedab04ef98bf14ee72d24122d14f66fcde618c76028b61d9f88fff91
 
 GO_ROOT="${HOME}/.go"
 ARCHIVE="go${GO_VERSION}.linux-amd64.tar.gz"

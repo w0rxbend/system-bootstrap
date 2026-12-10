@@ -19,7 +19,7 @@ spec:
     # renovate: datasource=github-releases depName=sxyazi/yazi
     yazi: v26.9.1
     # renovate: datasource=github-tags depName=ziglang/zig
-    zig: "0.15.2"
+    zig: "0.17.1"
     # renovate: datasource=github-releases depName=kubernetes-sigs/kind
     kind: v0.33.0
     # renovate: datasource=github-releases depName=zellij-org/zellij
@@ -30,23 +30,23 @@ spec:
     # SHA-256. Bump both by hand.
     dotbot: v0.4.2
     # renovate: datasource=github-releases depName=jesseduffield/lazygit extractVersion=^v(?<version>.+)$
-    lazygit: "0.66.3"
+    lazygit: "0.67.0"
     # renovate: datasource=github-releases depName=worxbend/swaylingo-c
     skbd: v0.4.1
     # renovate: datasource=github-releases depName=worxbend/airgradient-cli
     airgradient-cli: v0.6.0
     # renovate: datasource=github-releases depName=kubernetes/kubernetes
-    kubectl: v1.37.2
+    kubectl: v1.37.4
     # renovate: datasource=github-releases depName=kubernetes/minikube
     minikube: v1.39.0
     # renovate: datasource=github-releases depName=sayanarijit/xplr
     xplr: v1.2.2
     # renovate: datasource=github-releases depName=neovim/neovim
-    neovim: v0.12.6
+    neovim: v0.13.0
     # renovate: datasource=github-releases depName=neovide/neovide
     neovide: "0.17.7"
     # renovate: datasource=github-releases depName=helm/helm
-    helm: v4.3.2
+    helm: v4.3.3
     # renovate: datasource=github-releases depName=kubernetes-sigs/kustomize extractVersion=^kustomize/v(?<version>.+)$
     kustomize: "5.8.3"
     # renovate: datasource=github-releases depName=mikefarah/yq
@@ -104,7 +104,7 @@ spec:
           filename: zig.tar.xz
           checksum:
             algorithm: sha256
-            value: 02aa270f183da276e5b5920b1dac44a63f1a49e55050ebde3aecc9eb82f93239
+            value: 3581863e3cbcfd0fce0efc682ce7e9e93da96668a977791d356a26d2a7e9b17a
           archive:
             type: tar.xz
             extract:
@@ -212,7 +212,7 @@ spec:
           filename: kubectl
           checksum:
             algorithm: sha256
-            value: c04487523e7aa7d1493f7808174c899db93d7a9cf57531420cd76b9bd415f8f4
+            value: dbb78632a3ce9f64c5dbe98bf4200d3063ef67f806745cdf95caf0e1497f4ca8
         executables:
           - path: kubectl
             mode: "0755"
@@ -244,7 +244,7 @@ spec:
           filename: neovim.tar.gz
           checksum:
             algorithm: sha256
-            value: 474430d53e6264f6d6dd18db42d6dc9df3a1b56ca9e88a325bbf860e1a811d87
+            value: c5729f72f4e1928b5a986237f6b9e0751471724734389c3d6110dab857a805a0
           archive:
             type: tar.gz
             extract:
