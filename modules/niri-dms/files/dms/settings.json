@@ -1,6 +1,6 @@
 {
-  "currentThemeName": "dynamic",
-  "currentThemeCategory": "dynamic",
+  "currentThemeName": "purple",
+  "currentThemeCategory": "generic",
   "niriLayoutGapsOverride": -1,
   "niriLayoutRadiusOverride": 15,
   "mouseNaturalScroll": true,
@@ -386,5 +386,10 @@
   "floatingWindowTransparency": 0.95,
   "floatingWindowForegroundTransparency": 0.9,
   "popupTransparency": 0.9,
-  "foregroundLayerTransparency": 0.95
+  "foregroundLayerTransparency": 0.95,
+  "lockBeforeSuspend": true,
+  "lockScreenPowerOffMonitorsOnLock": true,
+  "enableFprint": true,
+  "matugenSmartMode": false,
+  "customThemeFile": "/home/worxbend/.config/dms/themes/darkmatter/theme.json"
 }
