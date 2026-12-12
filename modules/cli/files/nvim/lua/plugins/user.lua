@@ -13,7 +13,7 @@ return {
 			require("lsp_signature").setup()
 		end,
 	}, -- == Examples of Overriding Plugins ==
-	-- customize alpha options
+	-- customize dashboard options
 	{
 		"folke/snacks.nvim",
 		opts = {

@@ -38,7 +38,6 @@ return {
 				"sh",
 				"dockerfile",
 				"julia",
-				"scala",
 				"erlang",
 				"elixir",
 				"clojure",
