@@ -581,8 +581,8 @@
   ],
   "lockScreenShowPowerActions": true,
   "batteryLockTimeout": 600,
-  "batteryMonitorTimeout": 1200,
-  "batteryPostLockMonitorTimeout": 1200,
-  "batterySuspendTimeout": 3600,
+  "batteryMonitorTimeout": 300,
+  "batteryPostLockMonitorTimeout": 15,
+  "batterySuspendTimeout": 1800,
   "powerMenuFirmwareSetup": false
 }
