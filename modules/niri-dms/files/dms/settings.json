@@ -42,7 +42,7 @@
       "cursorHideTimeout": 0
     }
   },
-  "fontFamily": "UbuntuMono Nerd Font",
+  "fontFamily": "FiraCode Nerd Font Med",
   "useSystemSoundTheme": true,
   "soundLogin": true,
   "terminalsAlwaysDark": true,
@@ -368,7 +368,7 @@
   "monoFontFamily": "RecMonoLinear Nerd Font",
   "displayFontFamily": "GeistMono Nerd Font",
   "fontWeight": 600,
-  "fontScale": 1.25,
+  "fontScale": 1,
   "notificationPopupPosition": -1,
   "notificationFocusedMonitor": true,
   "osdPositionOverrides": {
@@ -418,7 +418,7 @@
         "showDigitalSeconds": false,
         "showAnalogNumbers": false,
         "showAnalogSeconds": true,
-        "autoPosition": true,
+        "autoPosition": false,
         "colorMode": "default",
         "customColor": "#ffffff"
       }
@@ -426,7 +426,7 @@
     {
       "id": "lock_date",
       "widgetType": "lockDate",
-      "enabled": false,
+      "enabled": true,
       "config": {
         "displayPreferences": [
           "all"
@@ -488,6 +488,37 @@
         "syncPositionAcrossScreens": true,
         "shape": "round"
       }
+    },
+    {
+      "id": "lw_1797103536747_rtktwb7rz",
+      "widgetType": "systemMonitor",
+      "name": "System Monitor",
+      "enabled": true,
+      "config": {
+        "syncPositionAcrossScreens": true,
+        "showHeader": true,
+        "transparency": 0.8,
+        "colorMode": "primary",
+        "customColor": "#ffffff",
+        "showCpu": true,
+        "showCpuGraph": true,
+        "showCpuTemp": true,
+        "showGpuTemp": false,
+        "gpuPciId": "",
+        "showMemory": true,
+        "showMemoryGraph": true,
+        "showNetwork": true,
+        "showNetworkGraph": true,
+        "showDisk": true,
+        "showTopProcesses": false,
+        "topProcessCount": 3,
+        "topProcessSortBy": "cpu",
+        "layoutMode": "auto",
+        "graphInterval": 60,
+        "displayPreferences": [
+          "all"
+        ]
+      }
     }
   ],
   "greeterWidgetInstances": [
@@ -508,7 +539,7 @@
         "showDigitalSeconds": false,
         "showAnalogNumbers": false,
         "showAnalogSeconds": true,
-        "autoPosition": true,
+        "autoPosition": false,
         "colorMode": "default",
         "customColor": "#ffffff"
       }
@@ -516,7 +547,7 @@
     {
       "id": "lock_date",
       "widgetType": "lockDate",
-      "enabled": false,
+      "enabled": true,
       "config": {
         "displayPreferences": [
           "all"
@@ -584,5 +615,7 @@
   "batteryMonitorTimeout": 300,
   "batteryPostLockMonitorTimeout": 15,
   "batterySuspendTimeout": 1800,
-  "powerMenuFirmwareSetup": false
+  "powerMenuFirmwareSetup": false,
+  "greeterEnableFprint": true,
+  "radiusMode": "scale"
 }
