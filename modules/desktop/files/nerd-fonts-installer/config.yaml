@@ -2,46 +2,46 @@ release: latest
 destination: ~/.local/share/fonts/NerdFonts
 refresh_font_cache: true
 families:
-  - JetBrainsMono
-  - MPlus
-  - Terminus
-  - FantasqueSansMono
-  - Noto
-  - Hack
-  - HeavyData
   - 3270
-  - FiraCode
-  - LiberationMono
-  - RobotoMono
-  - Mononoki
-  - Ubuntu
-  - DroidSansMono
-  - Monoid
-  - SpaceMono
-  - SourceCodePro
-  - ComicShannsMono
-  - NerdFontsSymbolsOnly
-  - DaddyTimeMono
-  - UbuntuMono
-  - Meslo
-  - FiraMono
-  - CodeNewRoman
-  - CascadiaCode
-  - Hasklig
-  - DejaVuSansMono
-  - ZedMono
-  - Inconsolata
-  - Hermit
-  - CommitMono
   - Agave
-  - GeistMono
-  - Monaspace
-  - ShareTechMono
-  - Recursive
+  - CascadiaCode
+  - CodeNewRoman
+  - ComicShannsMono
+  - CommitMono
   - D2Coding
+  - DaddyTimeMono
+  - DejaVuSansMono
+  - DroidSansMono
   - EnvyCodeR
+  - FantasqueSansMono
+  - FiraCode
+  - FiraMono
+  - GeistMono
+  - Hack
+  - Hasklig
+  - HeavyData
+  - Hermit
+  - Inconsolata
   - IosevkaTerm
+  - JetBrainsMono
   - Lekton
+  - LiberationMono
   - Lilex
-  - VictorMono
+  - MPlus
   - MartianMono
+  - Meslo
+  - Monaspace
+  - Monoid
+  - Mononoki
+  - NerdFontsSymbolsOnly
+  - Noto
+  - Recursive
+  - RobotoMono
+  - ShareTechMono
+  - SourceCodePro
+  - SpaceMono
+  - Terminus
+  - Ubuntu
+  - UbuntuMono
+  - VictorMono
+  - ZedMono
