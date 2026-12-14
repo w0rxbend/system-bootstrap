@@ -39,7 +39,7 @@ install_rustup() {
 
 install_nvm() {
     installed nvm "${NVM_DIR:-${HOME}/.nvm}/nvm.sh" && return 0
-    bash "$(fetch nvm.sh https://raw.githubusercontent.com/nvm-sh/nvm/v0.41.0/install.sh)"
+    bash "$(fetch nvm.sh https://raw.githubusercontent.com/nvm-sh/nvm/v0.42.0/install.sh)"
 }
 
 install_pyenv() {
