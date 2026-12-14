@@ -30,7 +30,7 @@ spec:
     # SHA-256. Bump both by hand.
     dotbot: v0.4.2
     # renovate: datasource=github-releases depName=jesseduffield/lazygit extractVersion=^v(?<version>.+)$
-    lazygit: "0.67.0"
+    lazygit: "0.68.0"
     # renovate: datasource=github-releases depName=worxbend/swaylingo-c
     skbd: v0.4.1
     # renovate: datasource=github-releases depName=worxbend/airgradient-cli
