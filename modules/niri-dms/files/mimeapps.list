@@ -1,10 +1,10 @@
 [Default Applications]
-application/pdf=org.pwmt.zathura-pdf-mupdf.desktop
-application/vnd.comicbook+zip=org.pwmt.zathura-pdf-mupdf.desktop
-application/vnd.comicbook-rar=org.pwmt.zathura-pdf-mupdf.desktop
-application/x-bzpdf=org.pwmt.zathura-pdf-mupdf.desktop
-application/x-ext-pdf=org.pwmt.zathura-pdf-mupdf.desktop
-application/x-gzpdf=org.pwmt.zathura-pdf-mupdf.desktop
+application/pdf=org.pwmt.zathura.desktop
+application/vnd.comicbook+zip=org.gnome.Papers.desktop
+application/vnd.comicbook-rar=org.gnome.Papers.desktop
+application/x-bzpdf=org.pwmt.zathura.desktop
+application/x-ext-pdf=org.pwmt.zathura.desktop
+application/x-gzpdf=org.pwmt.zathura.desktop
 application/xhtml+xml=firefox.desktop
 audio/aac=com.github.neithern.g4music.desktop
 audio/mpeg=com.github.neithern.g4music.desktop
@@ -40,11 +40,11 @@ x-scheme-handler/unknown=brave-browser.desktop
 model/stl=io.github.nokse22.Exhibit.desktop
 
 [Added Associations]
-application/vnd.comicbook+zip=org.pwmt.zathura-pdf-mupdf.desktop;
-application/vnd.comicbook-rar=org.pwmt.zathura-pdf-mupdf.desktop;
-application/x-bzpdf=org.pwmt.zathura-pdf-mupdf.desktop;
-application/x-ext-pdf=org.pwmt.zathura-pdf-mupdf.desktop;
-application/x-gzpdf=org.pwmt.zathura-pdf-mupdf.desktop;
+application/vnd.comicbook+zip=org.gnome.Papers.desktop;
+application/vnd.comicbook-rar=org.gnome.Papers.desktop;
+application/x-bzpdf=org.pwmt.zathura.desktop;
+application/x-ext-pdf=org.pwmt.zathura.desktop;
+application/x-gzpdf=org.pwmt.zathura.desktop;
 application/xhtml+xml=firefox.desktop;
 audio/aac=org.audacityteam.Audacity.desktop;com.github.neithern.g4music.desktop;
 audio/mpeg=org.audacityteam.Audacity.desktop;com.github.neithern.g4music.desktop;

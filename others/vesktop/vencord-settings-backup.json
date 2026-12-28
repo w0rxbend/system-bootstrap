@@ -3,24 +3,25 @@
     "autoUpdate": true,
     "autoUpdateNotification": true,
     "useQuickCss": true,
-    "themeLinks": ["https://raw.githubusercontent.com/ricewind012/discord-gnome-theme/master/gnome.theme.css"],
+    "themeLinks": [],
     "eagerPatches": false,
     "enabledThemes": [],
     "enableReactDevtools": false,
-    "frameless": true,
+    "frameless": false,
     "transparent": false,
     "winCtrlQ": false,
+    "windowsMaterial": "none",
     "disableMinSize": false,
-    "winNativeTitleBar": false,
+    "nativeTitleBar": false,
     "plugins": {
       "ChatInputButtonAPI": {
-        "enabled": true
+        "enabled": false
       },
       "CommandsAPI": {
         "enabled": true
       },
       "DynamicImageModalAPI": {
-        "enabled": true
+        "enabled": false
       },
       "MemberListDecoratorsAPI": {
         "enabled": true
@@ -47,8 +48,10 @@
         "enabled": true
       },
       "AccountPanelServerProfile": {
-        "enabled": true,
-        "prioritizeServerProfile": true
+        "enabled": false
+      },
+      "AddAttachments": {
+        "enabled": false
       },
       "AlwaysAnimate": {
         "enabled": false
@@ -62,9 +65,6 @@
       "AnonymiseFileNames": {
         "enabled": false
       },
-      "AppleMusicRichPresence": {
-        "enabled": false
-      },
       "WebRichPresence (arRPC)": {
         "enabled": false
       },
@@ -72,13 +72,13 @@
         "enabled": true,
         "sidebar": true,
         "showFolderIcon": 1,
-        "keepIcons": true,
-        "closeAllHomeButton": true,
-        "closeAllFolders": true,
+        "keepIcons": false,
+        "closeAllHomeButton": false,
+        "closeAllFolders": false,
         "forceOpen": false,
         "closeServerFolder": false,
-        "sidebarAnim": false,
-        "closeOthers": true
+        "sidebarAnim": true,
+        "closeOthers": false
       },
       "BetterGifAltText": {
         "enabled": false
@@ -90,15 +90,18 @@
         "enabled": false
       },
       "BetterRoleDot": {
-        "enabled": true,
-        "bothStyles": false,
-        "copyRoleColorInProfilePopout": false
+        "enabled": false
       },
       "BetterSessions": {
-        "enabled": false
+        "enabled": true,
+        "backgroundCheck": true,
+        "checkInterval": 20
       },
       "BetterSettings": {
-        "enabled": false
+        "enabled": true,
+        "disableFade": true,
+        "eagerLoad": true,
+        "organizeMenu": true
       },
       "BetterUploadButton": {
         "enabled": false
@@ -110,15 +113,13 @@
         "enabled": false
       },
       "CallTimer": {
-        "enabled": true,
-        "format": "stopwatch"
+        "enabled": true
       },
       "CharacterCounter": {
-        "enabled": true,
-        "colorEffects": true
+        "enabled": false
       },
       "ClearURLs": {
-        "enabled": false
+        "enabled": true
       },
       "ClientTheme": {
         "enabled": false
@@ -138,16 +139,11 @@
       "CopyFileContents": {
         "enabled": false
       },
-      "CopyStickerLinks": {
+      "CopyUserURLs": {
         "enabled": false
       },
-      "CopyUserURLs": {
-        "enabled": true
-      },
       "CrashHandler": {
-        "enabled": true,
-        "attemptToPreventCrashes": true,
-        "attemptToNavigateToHome": false
+        "enabled": true
       },
       "CustomCommands": {
         "enabled": false
@@ -156,13 +152,17 @@
         "enabled": false
       },
       "CustomRPC": {
-        "enabled": false
+        "enabled": true,
+        "enablePresence": true
       },
       "Dearrow": {
         "enabled": false
       },
       "Decor": {
         "enabled": true
+      },
+      "DirectFileDownload": {
+        "enabled": false
       },
       "DisableCallIdle": {
         "enabled": false
@@ -173,7 +173,7 @@
       "Experiments": {
         "enabled": false
       },
-      "ExpressionCloner": {
+      "ExpressionManager": {
         "enabled": false
       },
       "F8Break": {
@@ -181,25 +181,17 @@
       },
       "FakeNitro": {
         "enabled": true,
-        "enableEmojiBypass": true,
-        "emojiSize": 48,
-        "transformEmojis": true,
         "enableStickerBypass": true,
-        "stickerSize": 160,
-        "transformStickers": true,
-        "transformCompoundSentence": true,
         "enableStreamQualityBypass": true,
-        "useHyperLinks": true,
-        "hyperLinkText": "{{NAME}}",
-        "disableEmbedPermissionCheck": true
+        "enableEmojiBypass": true,
+        "transformEmojis": true,
+        "transformStickers": true,
+        "transformCompoundSentence": false
       },
       "FakeProfileThemes": {
-        "enabled": false
+        "enabled": true
       },
       "FavoriteEmojiFirst": {
-        "enabled": false
-      },
-      "FavoriteGifSearch": {
         "enabled": false
       },
       "FixCodeblockGap": {
@@ -220,9 +212,6 @@
       "FriendInvites": {
         "enabled": false
       },
-      "FriendsSince": {
-        "enabled": false
-      },
       "FullSearchContext": {
         "enabled": false
       },
@@ -230,9 +219,14 @@
         "enabled": false
       },
       "GameActivityToggle": {
-        "enabled": false
+        "enabled": true,
+        "location": "PANEL",
+        "oldIcon": false
       },
       "GifPaste": {
+        "enabled": false
+      },
+      "GifProviderSwitcher": {
         "enabled": false
       },
       "GreetStickerPicker": {
@@ -245,7 +239,9 @@
         "enabled": false
       },
       "IgnoreActivities": {
-        "enabled": false
+        "enabled": false,
+        "ignoredActivities": [],
+        "ignoreListening": false
       },
       "ImageFilename": {
         "enabled": false
@@ -260,8 +256,10 @@
         "enabled": false
       },
       "IrcColors": {
-        "enabled": true,
-        "memberListColors": true
+        "enabled": false
+      },
+      "JumpToTop": {
+        "enabled": false
       },
       "KeepCurrentChannel": {
         "enabled": false
@@ -288,8 +286,13 @@
         "enabled": false
       },
       "MoreQuickReactions": {
-        "enabled": true,
-        "reactionCount": 5
+        "enabled": false
+      },
+      "MusicRichPresence": {
+        "enabled": false
+      },
+      "MutedServersActivityBadge": {
+        "enabled": false
       },
       "MutualGroupDMs": {
         "enabled": false
@@ -322,7 +325,7 @@
         "enabled": false
       },
       "NoProfileThemes": {
-        "enabled": false
+        "enabled": true
       },
       "NoReplyMention": {
         "enabled": false
@@ -331,7 +334,7 @@
         "enabled": false
       },
       "NoTypingAnimation": {
-        "enabled": false
+        "enabled": true
       },
       "NoUnblockToJump": {
         "enabled": false
@@ -367,11 +370,7 @@
         "enabled": false
       },
       "PinDMs": {
-        "enabled": true,
-        "canCollapseDmSection": false,
-        "userBasedCategoryList": {
-          "539022996338376704": []
-        }
+        "enabled": false
       },
       "PlainFolderIcon": {
         "enabled": false
@@ -422,12 +421,8 @@
       "SecretRingToneEnabler": {
         "enabled": false
       },
-      "Summaries": {
-        "enabled": false
-      },
       "SendTimestamps": {
-        "enabled": false,
-        "replaceMessageContents": true
+        "enabled": false
       },
       "ServerInfo": {
         "enabled": false
@@ -448,10 +443,17 @@
         "enabled": false
       },
       "ShowHiddenThings": {
-        "enabled": false
+        "enabled": true,
+        "showTimeouts": true,
+        "showInvitesPaused": true,
+        "showModView": true
       },
       "ShowMeYourName": {
-        "enabled": false
+        "enabled": true,
+        "mode": "user-nick",
+        "friendNicknames": "dms",
+        "displayNames": false,
+        "inReplies": false
       },
       "ShowTimeoutDuration": {
         "enabled": false
@@ -466,10 +468,7 @@
         "enabled": false
       },
       "SpotifyControls": {
-        "enabled": true,
-        "hoverControls": false,
-        "useSpotifyUris": false,
-        "previousButtonRestartsTrack": true
+        "enabled": false
       },
       "SpotifyCrack": {
         "enabled": false
@@ -499,7 +498,7 @@
         "enabled": false
       },
       "TypingIndicator": {
-        "enabled": false
+        "enabled": true
       },
       "TypingTweaks": {
         "enabled": false
@@ -535,11 +534,10 @@
         "enabled": false
       },
       "VencordToolbox": {
-        "enabled": false,
-        "showPluginMenu": true
+        "enabled": false
       },
       "ViewIcons": {
-        "enabled": true
+        "enabled": false
       },
       "ViewRaw": {
         "enabled": false
@@ -562,8 +560,7 @@
         "enabled": true
       },
       "WhoReacted": {
-        "enabled": true,
-        "clickableAvatars": true
+        "enabled": false
       },
       "XSOverlay": {
         "enabled": false
@@ -574,18 +571,13 @@
       "BadgeAPI": {
         "enabled": true
       },
-      "MusicRichPresence": {
-        "enabled": false
-      },
-      "AddAttachments": {
-        "enabled": false
-      },
-      "TenorGifSearch": {
-        "enabled": false
+      "BetterSearch": {
+        "enabled": true
       },
       "NoTrack": {
         "enabled": true,
-        "disableAnalytics": true
+        "disableAnalytics": true,
+        "allowBadgeTracking": true
       },
       "Settings": {
         "enabled": true,
@@ -601,6 +593,9 @@
       "DisableDeepLinks": {
         "enabled": true
       },
+      "FixDiscordCss": {
+        "enabled": true
+      },
       "NoticesAPI": {
         "enabled": true
       },
@@ -608,6 +603,9 @@
         "enabled": true
       },
       "WebContextMenus": {
+        "enabled": true
+      },
+      "BetterYouTubeEmbeds": {
         "enabled": true
       }
     },
@@ -625,9 +623,8 @@
       "authenticated": false,
       "url": "https://api.vencord.dev/",
       "settingsSync": false,
-      "settingsSyncVersion": 1789854182497
-    },
-    "windowsMaterial": "none"
+      "settingsSyncVersion": 1795446825217
+    }
   },
-  "quickCss": "/**\n * @name Discord GNOME Theme\n * @description A GNOME theme for Discord, following the Adwaita style & GNOME Human Interface Guidelines.\n * @author ricewind\n */\n\n@import \"https://raw.githubusercontent.com/ricewind012/discord-gnome-theme/dist/dist/index.css\";\n@import url(https://ridge.codeberg.page/Discord-Adblock/discord-adblock.css);\n:root {\n\t/* Window controls */\n\t/* on/off - flex/none */\n\t--titlebar-close-button: flex;\n\t--titlebar-maximize-button: none;\n\t--titlebar-minimize-button: none;\n\t/* also set this to how much buttons are visible */\n\t--titlebar-buttons-count: 1;\n\n\t/* Transparent sidebar */\n\t--option-transparent-sidebar: false;\n\t--option-transparent-sidebar-opacity: 75%;\n\t--option-transparent-sidebar-opacity-secondary: 50%;\n}"
+  "quickCss": "/* mocha */\n@import url(\"https://catppuccin.github.io/discord/dist/catppuccin-mocha.theme.css\");"
 }

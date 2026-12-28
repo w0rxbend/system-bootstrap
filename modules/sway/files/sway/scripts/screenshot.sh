@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Save a PNG under Pictures/screenshots and copy it to the clipboard.
-# Usage: screenshot.sh region|window|output
+# Usage: screenshot.sh region|window|output|annotate
 set -euo pipefail
 
 mode="${1:-region}"
@@ -12,7 +12,7 @@ file="${dir}/$(date +%Y%m%d-%H%M%S).png"
 
 geometry() {
     case "${mode}" in
-        region)
+        region | annotate)
             "${dir_scripts}/slurp.sh"
             ;;
         window)
@@ -34,7 +34,7 @@ sys.exit(0 if walk(json.load(sys.stdin)) else 1)
 '
             ;;
         *)
-            printf 'usage: screenshot.sh region|window|output\n' >&2
+            printf 'usage: screenshot.sh region|window|output|annotate\n' >&2
             return 2
             ;;
     esac
@@ -42,6 +42,15 @@ sys.exit(0 if walk(json.load(sys.stdin)) else 1)
 
 if [[ "${mode}" == "output" ]]; then
     grim "${file}"
+elif [[ "${mode}" == "annotate" ]]; then
+    geom="$(geometry)" || exit 0
+    [[ -n "${geom}" ]] || exit 0
+    if command -v satty >/dev/null 2>&1; then
+        grim -g "${geom}" - \
+            | satty --filename - --output-filename "${file}" --copy-command wl-copy --early-exit
+        exit 0
+    fi
+    grim -g "${geom}" "${file}"
 else
     geom="$(geometry)" || exit 0
     [[ -n "${geom}" ]] || exit 0

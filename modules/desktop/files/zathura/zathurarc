@@ -1,50 +1,52 @@
+# Zathura configuration in the Dux dark purple palette.
+# Matches modules/sway and modules/desktop/files/alacritty/theme.toml.
+
 set window-title-basename "true"
+set statusbar-home-tilde "true"
 set selection-clipboard "clipboard"
+set font "RecMonoLinear Nerd Font Mono 12"
 
+# Startup options: preserve original PDF colors by default; press Ctrl+r to toggle Dux dark recolor.
+set adjust-open "width"
+set recolor "false"
+set recolor-keephue "true"
+set recolor-reverse-video "true"
 
-#
-# Startup options
-#
-set adjust-open width
-set recolor false
+# Dux Dark Purple Theme
+set default-bg                "#141218"
+set default-fg                "#e6e0e9"
 
-# Catppuccin Theme 
+set completion-bg             "#211f24"
+set completion-fg             "#e6e0e9"
+set completion-highlight-bg   "#d0bcff"
+set completion-highlight-fg   "#381e72"
+set completion-group-bg       "#211f24"
+set completion-group-fg       "#d0bcff"
 
-set default-fg                rgba(202,211,245,1)
-set default-bg 			          rgba(36,39,58,1)
+set statusbar-bg              "#211f24"
+set statusbar-fg              "#e6e0e9"
 
-set completion-bg		          rgba(54,58,79,1)
-set completion-fg		          rgba(202,211,245,1)
-set completion-highlight-bg	  rgba(87,82,104,1)
-set completion-highlight-fg	  rgba(202,211,245,1)
-set completion-group-bg		    rgba(54,58,79,1)
-set completion-group-fg		    rgba(138,173,244,1)
+set notification-bg           "#211f24"
+set notification-fg           "#e6e0e9"
+set notification-error-bg     "#211f24"
+set notification-error-fg     "#f2b8b5"
+set notification-warning-bg   "#211f24"
+set notification-warning-fg   "#ccc2dc"
 
-set statusbar-fg		          rgba(202,211,245,1)
-set statusbar-bg		          rgba(54,58,79,1)
+set inputbar-bg               "#211f24"
+set inputbar-fg               "#e6e0e9"
 
-set notification-bg		        rgba(54,58,79,1)
-set notification-fg		        rgba(202,211,245,1)
-set notification-error-bg	    rgba(54,58,79,1)
-set notification-error-fg	    rgba(237,135,150,1)
-set notification-warning-bg	  rgba(54,58,79,1)
-set notification-warning-fg	  rgba(250,227,176,1)
+set recolor-lightcolor        "#141218"
+set recolor-darkcolor         "#e6e0e9"
 
-set inputbar-fg			          rgba(202,211,245,1)
-set inputbar-bg 		          rgba(54,58,79,1)
+set index-bg                  "#141218"
+set index-fg                  "#e6e0e9"
+set index-active-bg           "#d0bcff"
+set index-active-fg           "#381e72"
 
-set recolor                   "true"
-set recolor-lightcolor		    rgba(36,39,58,1)
-set recolor-darkcolor		      rgba(202,211,245,1)
+set render-loading-bg         "#141218"
+set render-loading-fg         "#e6e0e9"
 
-set index-fg			            rgba(202,211,245,1)
-set index-bg			            rgba(36,39,58,1)
-set index-active-fg		        rgba(202,211,245,1)
-set index-active-bg		        rgba(54,58,79,1)
-
-set render-loading-bg		      rgba(36,39,58,1)
-set render-loading-fg		      rgba(202,211,245,1)
-
-set highlight-color		        rgba(87,82,104,0.5)
-set highlight-fg              rgba(245,189,230,0.5)
-set highlight-active-color	  rgba(245,189,230,0.5)
+set highlight-color           "rgba(208,188,255,0.45)"
+set highlight-fg              "#141218"
+set highlight-active-color    "rgba(79,55,139,0.75)"

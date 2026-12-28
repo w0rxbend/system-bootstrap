@@ -29,10 +29,21 @@ output * bg $bg solid_color
 # Linear filtering keeps a fractional Kanshi scale from looking blocky.
 output * scale_filter linear
 
+seat seat0 xcursor_theme Adwaita 24
+
 # Mice only. Touchpads are type:touchpad and stay on classic scrolling.
 input type:pointer {
     natural_scroll enabled
 }
+
+# Laptop touchpad ergonomics (ignored when no touchpad is present).
+input type:touchpad {
+    tap enabled
+    dwt enabled
+    middle_emulation enabled
+}
+
+bindswitch --reload --locked lid:on exec $scripts/lock.sh
 
 # US, then Ukrainian. Super+Space is the XKB switch, so Sway does not bind it.
 # Right Alt is Compose and Caps Lock is Ctrl, as in niri and GNOME.
@@ -61,10 +72,16 @@ client.urgent            $red    $bg   $text $red    $red
 client.placeholder       $line   $bg   $dim  $line   $line
 client.background        $bg
 
+# Keep display awake during fullscreen media/games and visible mpv playback.
+for_window [app_id=".*"] inhibit_idle fullscreen
+for_window [class=".*"] inhibit_idle fullscreen
+for_window [app_id="^mpv$"] inhibit_idle visible
+
 # Picture-in-Picture. Firefox and Zen title it "Picture-in-Picture"; Chrome,
 # Chromium and Brave title it "Picture in picture". Sticky keeps it on every
 # workspace of its output. It opens 480x270 in the bottom-right corner.
 for_window [title="(?i)^picture.in.picture$"] floating enable, sticky enable, resize set 480 270, move position 100 ppt 100 ppt, move left 496 px, move up 286 px
+for_window [app_id="^mpv$" title="^mpv-pip"] floating enable, sticky enable, resize set 480 270, move position 100 ppt 100 ppt, move left 496 px, move up 286 px
 # Firefox and Zen show this while sharing screen, camera or mic.
 for_window [title="Sharing Indicator$"] floating enable, sticky enable
 for_window [app_id="^(firefox|zen|librewolf)$" title="^Library$"] floating enable
@@ -75,11 +92,16 @@ for_window [window_role="^(pop-up|bubble|dialog)$"] floating enable
 for_window [app_id="^xdg-desktop-portal-gtk$"] floating enable
 # Small tools you open, use and close.
 for_window [app_id="^org\.pulseaudio\.pavucontrol$"] floating enable, resize set 50 ppt 60 ppt, move position center
+for_window [app_id="^floating-tui$"] floating enable, resize set 60 ppt 65 ppt, move position center
+for_window [app_id="^nm-connection-editor$"] floating enable
+for_window [app_id="^qalculate-gtk$"] floating enable
+for_window [app_id="^nwg-look$"] floating enable
 for_window [app_id="^com\.belmoussaoui\.Authenticator$"] floating enable
 for_window [app_id="^(mozillavpn|org\.mozilla\.vpn)$"] floating enable
 for_window [title="^Quick Access .*1Password$"] floating enable, sticky enable
 for_window [app_id="^virt-manager$" title="^Virtual Machine Manager$"] floating enable
 # Secondary windows of tiled apps.
+for_window [app_id="^org\.gnome\.Papers$" title="^(Print|Properties|Unlock Document)$"] floating enable
 for_window [app_id="^org\.telegram\.desktop$" title="^Media viewer$"] floating enable
 for_window [title="^Blender (Preferences|File View)$"] floating enable
 for_window [class="^BambuStudio$" title="^Login$"] floating enable
@@ -96,6 +118,8 @@ exec_always "systemctl --user cat skbd.service >/dev/null 2>&1 && systemctl --us
 exec_always "$scripts/sunset.sh"
 exec_always "pkill -x wpaperd || true; exec wpaperd -d"
 exec_always "$scripts/wob.sh"
+exec_always "pkill -x wl-clip-persist || true; exec wl-clip-persist --clipboard regular"
+exec_always "pkill -x udiskie || true; exec udiskie --smart-tray --notify"
 # Sway starts no polkit agent. Shelly's GUI refuses privileged actions without one.
 exec_always "pidof -q polkit-gnome-authentication-agent-1 || exec /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
 exec wl-paste --type text --watch cliphist store
@@ -192,10 +216,17 @@ bindsym --locked XF86MonBrightnessUp exec $scripts/brightness.sh up
 bindsym Print exec $scripts/screenshot.sh region
 bindsym Shift+Print exec $scripts/screenshot.sh output
 bindsym $mod+Print exec $scripts/screenshot.sh window
+bindsym Ctrl+Print exec $scripts/screenshot.sh annotate
 $bind $mod+Shift+r exec $scripts/record.sh toggle-output
 $bind $mod+Alt+r exec $scripts/record.sh toggle-region
 $bind $mod+Shift+v exec $scripts/cliphist.sh pick
 $bind $mod+Alt+v exec $scripts/cliphist.sh delete
 $bind $mod+Shift+g exec pkill -USR1 -x wlsunset
+$bind $mod+n exec makoctl dismiss
+$bind $mod+Shift+n exec makoctl dismiss --all
+$bind $mod+Alt+n exec makoctl restore
+$bind $mod+Ctrl+n exec makoctl mode -t dnd
+$bind $mod+Shift+p exec sh -c 'c="$(hyprpicker -a)" && [ -n "$c" ] && notify-send "Color picked" "$c"'
+$bind $mod+period exec rofimoji --selector fuzzel --typer wtype --clipboarder wl-copy
 
 include /etc/sway/config.d/*

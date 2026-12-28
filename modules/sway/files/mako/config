@@ -22,3 +22,6 @@ text-color=#948f99
 background-color=#141218
 text-color=#e6e0e9
 border-color=#f2b8b5
+
+[mode=dnd]
+invisible=1

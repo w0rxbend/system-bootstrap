@@ -21,5 +21,13 @@
     ~/.config/wlsunset/config: modules/sway/files/wlsunset/config
     ~/.config/wob/wob.ini: modules/sway/files/wob/wob.ini
     ~/.config/systemd/user/skbd.service: modules/sway/files/systemd/skbd.service
+    ~/.config/swayimg/init.lua: modules/sway/files/swayimg/init.lua
+    ~/.config/environment.d/90-sway.conf: modules/sway/files/environment.d/90-sway.conf
+    ~/.config/xdg-terminals.list: modules/sway/files/xdg-terminals.list
     ~/.config/gtk-3.0/gtk.css: modules/sway/files/gtk-3.0/gtk.css
+    ~/.config/gtk-3.0/settings.ini: modules/sway/files/gtk-3.0/settings.ini
+    ~/.config/gtk-4.0/gtk.css: modules/sway/files/gtk-4.0/gtk.css
+    ~/.config/gtk-4.0/settings.ini: modules/sway/files/gtk-4.0/settings.ini
+    ~/.config/qt6ct/colors/dux.conf: modules/sway/files/qt6ct/colors/dux.conf
+    ~/.config/qt5ct/colors/dux.conf: modules/sway/files/qt6ct/colors/dux.conf
     ~/.config/Thunar/uca.xml: modules/sway/files/thunar/uca.xml

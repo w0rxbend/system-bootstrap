@@ -17,6 +17,7 @@
     ~/.wezterm.lua: modules/desktop/files/wezterm.lua
     ~/.config/ghostty/config: modules/desktop/files/ghostty/config
     ~/.config/ghostty/themes/dux: modules/desktop/files/ghostty/themes/dux
+    ~/.config/mpv/mpv.conf: modules/desktop/files/mpv/mpv.conf
     ~/.config/zathura/zathurarc: modules/desktop/files/zathura/zathurarc
     ~/.hidden: modules/desktop/files/hidden
     ~/.config/nerd-fonts-installer/config.yaml: modules/desktop/files/nerd-fonts-installer/config.yaml

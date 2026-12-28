@@ -4,6 +4,20 @@ ttf-terminus-nerd ttf-recursive-nerd
 brightnessctl playerctl grim slurp wl-clipboard wf-recorder
 swaylock swayidle libnotify wlsunset wpaperd autotiling wob cliphist
 thunar thunar-archive-plugin xarchiver 7zip gvfs tumbler adw-gtk-theme
+# Image viewer and Tumbler thumbnailer plugins
+swayimg ffmpegthumbnailer poppler-glib libopenraw libgsf libheif
+# XDG portals and utilities (explicit for clean Sway bootstrap)
+xdg-desktop-portal xdg-desktop-portal-wlr xdg-desktop-portal-gtk xdg-utils xdg-user-dirs
+# Keyring, SSH agent, and Wayland toolkit backends
+gnome-keyring seahorse qt6-wayland qt5-wayland xdg-terminal-exec
+# Clipboard persistence, Qt/GTK theming, and cursor/icon themes
+wl-clip-persist qt6ct qt5ct adwaita-icon-theme adwaita-cursors
+# Thunar GVFS backends and removable media automount
+gvfs-mtp gvfs-smb gvfs-gphoto2 thunar-volman udiskie
+# Waybar interactive controls and screenshot annotation
+pavucontrol bluetui network-manager-applet satty
+# Utilities: color picker, calculator, emoji picker, GTK settings, input debugger
+hyprpicker qalculate-gtk rofimoji wtype nwg-look wev
 # GUI password prompts: the polkit agent that the sway config starts
 polkit-gnome
 # Root GUI apps draw through Xwayland. gparted's launcher calls xhost, then pkexec.

@@ -2,6 +2,10 @@ name: Format and lint
 
 on:
   push:
+    branches: [main]
+  # Renovate PRs need the format-and-lint check for Mergify to merge them.
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:

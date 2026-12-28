@@ -8,7 +8,9 @@
     "custom/lang",
     "custom/airgradient",
     "pulseaudio",
+    "bluetooth",
     "network",
+    "battery",
     "custom/recording",
     "clock",
     "tray",
@@ -45,14 +47,38 @@
     "scroll-step": 5,
     "tooltip": false,
     "on-click": "sh -c ~/.config/sway/scripts/audio-menu.py",
+    "on-click-middle": "pavucontrol",
     "on-click-right": "pactl set-sink-mute @DEFAULT_SINK@ toggle"
+  },
+  "bluetooth": {
+    "format": "bt {status}",
+    "format-connected": "bt {device_alias}",
+    "format-off": "bt off",
+    "format-disabled": "",
+    "tooltip-format": "{controller_alias}\t{controller_address}\n{num_connections} connected",
+    "tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{device_enumerate}",
+    "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
+    "on-click": "alacritty --class floating-tui -e bluetui",
+    "on-click-right": "sh -c 'bluetoothctl show | grep -q \"Powered: yes\" && bluetoothctl power off || bluetoothctl power on'"
   },
   "network": {
     "format-ethernet": "{ifname}",
     "format-wifi": "{essid}",
     "format-disconnected": "down",
     "tooltip-format": "{ifname}\n{ipaddr}",
+    "on-click": "nm-connection-editor",
+    "on-click-right": "alacritty --class floating-tui -e nmtui",
     "interval": 5
+  },
+  "battery": {
+    "states": {
+      "warning": 30,
+      "critical": 15
+    },
+    "format": "bat {capacity}%",
+    "format-charging": "chg {capacity}%",
+    "format-plugged": "ac {capacity}%",
+    "tooltip-format": "{timeTo}"
   },
   "custom/recording": {
     "exec": "printf 'rec'",
@@ -84,7 +110,8 @@
   "clock": {
     "format": "{:%a  %b %d %Y  %H:%M}",
     "locale": "en_US.UTF-8",
-    "tooltip": false
+    "tooltip": true,
+    "tooltip-format": "<tt>{calendar}</tt>"
   },
   "tray": {
     "icon-size": 14,

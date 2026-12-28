@@ -72,7 +72,9 @@ window#waybar {
 #memory,
 #disk,
 #pulseaudio,
+#bluetooth,
 #network,
+#battery,
 #custom-lang,
 #custom-airgradient,
 #idle_inhibitor,
@@ -89,10 +91,19 @@ window#waybar {
 }
 
 #pulseaudio.muted,
+#bluetooth.off,
 #network.disconnected,
 #custom-airgradient.unknown,
 #custom-airgradient.error {
   color: @dim;
+}
+
+#battery.warning {
+  color: @pink;
+}
+
+#battery.critical {
+  color: @red;
 }
 
 #custom-airgradient.moderate {

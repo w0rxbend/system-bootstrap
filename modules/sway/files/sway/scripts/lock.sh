@@ -9,6 +9,9 @@ if ! command -v swaylock >/dev/null 2>&1; then
     exit 1
 fi
 
+# Prevent power-menu.sh + swayidle before-sleep from spawning two swaylock instances.
+pidof -q swaylock && exit 0
+
 exec swaylock -f \
     --ignore-empty-password \
     --font "RecMonoLinear Nerd Font Mono" \

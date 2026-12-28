@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Toxic-green volume and brightness bar. Writers use osd.sh.
+# Dux lavender volume and brightness bar. Writers use osd.sh.
 set -euo pipefail
 
 runtime="${XDG_RUNTIME_DIR:-/tmp}"
