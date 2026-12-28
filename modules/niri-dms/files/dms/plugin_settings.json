@@ -1,6 +1,7 @@
 {
   "screenCaptureToolbar": {
-    "enabled": true
+    "enabled": true,
+    "captureMode": "interactive"
   },
   "emojiLauncher": {
     "enabled": true

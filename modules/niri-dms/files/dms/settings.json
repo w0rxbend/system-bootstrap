@@ -617,5 +617,6 @@
   "batterySuspendTimeout": 1800,
   "powerMenuFirmwareSetup": false,
   "greeterEnableFprint": true,
-  "radiusMode": "scale"
+  "radiusMode": "scale",
+  "matugenTargetMonitor": "HDMI-A-1"
 }
